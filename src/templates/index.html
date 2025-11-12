@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Song Lyrics Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 AI Song Lyrics Generator</h1>
+            <p>Create beautiful song lyrics with AI</p>
+        </header>
+
+        <div class="main-content">
+            <form id="lyricsForm" method="POST">
+                <div class="form-group">
+                    <label for="genre">Music Genre:</label>
+                    <select id="genre" name="genre" required>
+                        <option value="">Select Genre</option>
+                        <option value="pop">Pop</option>
+                        <option value="rock">Rock</option>
+                        <option value="hiphop">Hip Hop</option>
+                        <option value="country">Country</option>
+                        <option value="jazz">Jazz</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mood">Mood:</label>
+                    <select id="mood" name="mood" required>
+                        <option value="">Select Mood</option>
+                        <option value="happy">Happy</option>
+                        <option value="romantic">Romantic</option>
+                        <option value="energetic">Energetic</option>
+                        <option value="melancholy">Melancholy</option>
+                        <option value="confident">Confident</option>
+                        <option value="angry">Angry</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="theme">Theme:</label>
+                    <select id="theme" name="theme" required>
+                        <option value="">Select Theme</option>
+                        <option value="love">Love</option>
+                        <option value="heartbreak">Heartbreak</option>
+                        <option value="freedom">Freedom</option>
+                        <option value="success">Success</option>
+                        <option value="nostalgia">Nostalgia</option>
+                        <option value="dance">Dance</option>
+                        <option value="rebellion">Rebellion</option>
+                        <option value="money">Money</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="generate-btn">Generate Lyrics</button>
+            </form>
+
+            {% if lyrics %}
+            <div class="result-section">
+                <h3>Your Generated Lyrics:</h3>
+                <div class="lyrics-box">
+                    <pre>{{ lyrics }}</pre>
+                </div>
+                <button onclick="copyToClipboard()" class="copy-btn">Copy Lyrics</button>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error-section">
+                <p class="error-message">{{ error }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
